@@ -1,37 +1,25 @@
 #include <cstdint>
 #include <fstream>
+#include <vector>
 
 using namespace std;
 
-struct file_lines
+struct string_arr
 {
-    string* Lines;
+    string* Strings;
     int Size;
 };
 
-file_lines
+vector<string>
 GetLines(ifstream &Stream)
 {
+    vector<string> output;
     string Line;
-    uint64_t NumLines = 0;
     while(getline(Stream, Line))
     {
-        NumLines++;
+        output.push_back(Line);
     }
-    Stream.clear(ios::eofbit);
-    Stream.seekg(0, ios::beg);
-
-    string* Lines = new string[NumLines];
-    for(int i=0; i<NumLines; i++)
-    {
-        getline(Stream, Line);
-        Lines[i] = Line;
-    }
-
-    file_lines FileLines;
-    FileLines.Lines = Lines;
-    FileLines.Size = NumLines;
-    return FileLines;
+    return output;
 }
 
 void
@@ -69,4 +57,20 @@ ArrayToString(const int* Array, int Size)
     }
     outp += "]";
     return outp;
+}
+
+string
+VecIntToStr(vector<int> vec)
+{
+    if(vec.size() == 0)
+    {
+        return "[]";
+    }
+    string outp = "[" + to_string(vec[0]);
+    for(int i=1; i<vec.size(); i++)
+    {
+        outp += ", " + to_string(vec[i]) + "";
+    }
+    return outp + "]";
+    
 }
